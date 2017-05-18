@@ -2,8 +2,8 @@
 
 Creating and running a server
 
-   using Interspecific.Server;
-   // ...
+         using Interspecific.Server;
+         // A basic configuration with autodetection of [RESTResource]s
 
          Interspecific.Server.Config config = new Interspecific.Server.Config {
             Protocol = "http",
