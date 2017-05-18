@@ -27,6 +27,10 @@ RESTResource-derived classes are automatically located and loaded. You can also 
 
 The trivial RESTHandler is trivial:
 
+    // Autodetection will only find sealed classes, for reasons that
+    // probably made sense at the time.
+    public sealed class ThingResource : RESTResource
+    {
       [RESTRoute(Method = HttpMethod.POST, 
                  PathInfo = @"^/data$",
                  Priority = 2001)]
@@ -37,6 +41,7 @@ The trivial RESTHandler is trivial:
          ResponseData response = _GetResponse( thing );
          SendJsonResponseWithJsonSerializer( ctx, response );
       }
+    }
 
 * Query parameters are not matched (anything after ? is ignored and available in ctx.Request.QueryString)
 * Higher `Priority` items match first. Otherwise the order is not guaranteed.
@@ -44,7 +49,7 @@ The trivial RESTHandler is trivial:
 Interspecific also supplies the value of regular expression named match groups as an additional 
 parameter, making it easy to implement a full REST CRUD interface:
 
-    public sealed class ThingServer : RESTResource
+    public sealed class ThingResource2 : RESTResource
     {
       [RESTRoute(Method = HttpMethod.GET, PathInfo = @"^/thing$")]
       public void GetAllThings( HttpListenerContext ctx, Match match )
@@ -92,13 +97,14 @@ Benefits:
 * You don't have to enter your regular expression twice
 * Compiled Regex is reused for performance
 * Matches are supplied for your convenience
+* Match.GetValue extension function unescapes url parameters
 
 Implementation of SendJsonResponse and ParseJsonBody are left as a trivial 
 exercise to the student. :)
 
 ## Query Parameter Extensions
 
-The HttpListenerRequest extensions allow for automatic casting of parameters, and
+The HttpListenerRequest extensions provides methods that do automatic casting of parameters, and
 throw RESTArgumentException if required parameters are missing.
 
       [RESTRoute(Method = HttpMethod.POST, PathInfo = @"^/query$"]
