@@ -11,7 +11,7 @@ This mode is enabled by setting Config.AutoLoadRestResources to false, and calll
             Host = "+",
             Port = "9995",
             MaxThreads = 5,
-            AutoLoadRestResources = true,  // Must manually register with AddResource()
+            AutoLoadRestResources = false,  // don't magically search for RESTResource classes
             ServerHeader = "TestServer/1.0"
          };
          _host = new RESTServer( restServerConfig );
